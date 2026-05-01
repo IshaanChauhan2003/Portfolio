@@ -1,0 +1,68 @@
+.shiny-text {
+  --shiny-speed: 2s;
+  --shiny-delay: 0s;
+  --shiny-color: #b5b5b5;
+  --shiny-shine-color: #ffffff;
+  --shiny-spread: 120px;
+
+  display: inline-block;
+  color: var(--shiny-color);
+  background:
+    linear-gradient(
+      110deg,
+      var(--shiny-color) 0%,
+      var(--shiny-color) calc(50% - var(--shiny-spread)),
+      var(--shiny-shine-color) 50%,
+      var(--shiny-color) calc(50% + var(--shiny-spread)),
+      var(--shiny-color) 100%
+    );
+  background-size: 240% 100%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  animation-duration: var(--shiny-speed);
+  animation-delay: var(--shiny-delay);
+  animation-timing-function: linear;
+  animation-iteration-count: infinite;
+}
+
+.shiny-text.direction-left {
+  animation-name: shiny-text-left;
+}
+
+.shiny-text.direction-right {
+  animation-name: shiny-text-right;
+}
+
+.shiny-text.yoyo {
+  animation-direction: alternate;
+}
+
+.shiny-text.pause-on-hover:hover {
+  animation-play-state: paused;
+}
+
+.shiny-text.disabled {
+  background: none;
+  color: var(--shiny-color);
+  -webkit-text-fill-color: currentColor;
+  animation: none;
+}
+
+@keyframes shiny-text-left {
+  from {
+    background-position: 150% center;
+  }
+  to {
+    background-position: -90% center;
+  }
+}
+
+@keyframes shiny-text-right {
+  from {
+    background-position: -90% center;
+  }
+  to {
+    background-position: 150% center;
+  }
+}

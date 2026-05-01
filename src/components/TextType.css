@@ -1,0 +1,29 @@
+.text-type {
+  display: inline-flex;
+  min-height: 1.4em;
+  align-items: baseline;
+}
+
+.text-type-text {
+  white-space: pre-wrap;
+}
+
+.text-type-cursor {
+  display: inline-block;
+  margin-left: 0.08em;
+  animation-name: text-type-cursor-blink;
+  animation-duration: var(--cursor-blink-duration, 0.5s);
+  animation-timing-function: steps(1, end);
+  animation-iteration-count: infinite;
+}
+
+@keyframes text-type-cursor-blink {
+  0%,
+  49% {
+    opacity: 1;
+  }
+  50%,
+  100% {
+    opacity: 0;
+  }
+}

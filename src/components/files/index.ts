@@ -1,0 +1,11 @@
+export { default as IndexFile } from './IndexFile';
+export { default as CommandsFile } from './CommandsFile';
+export { default as IshaanChauhanFile } from './IshaanChauhanFile';
+export { default as ResumeFile } from './ResumeFile';
+export { default as ProjectsFile } from './ProjectsFile';
+export { default as DetailsFile } from './DetailsFile';
+export { default as ContactFormFile } from './ContactFormFile';
+export { ChessGameFile } from './ChessGameFile';
+export { DinoGameFile } from './DinoGameFile';
+export { BounceGameFile } from './BounceGameFile';
+export { AimGameFile } from './AimGameFile';

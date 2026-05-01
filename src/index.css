@@ -1,0 +1,161 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --background: 220 13% 18%;
+    --foreground: 220 14% 71%;
+    --card: 220 13% 18%;
+    --card-foreground: 220 14% 71%;
+    --popover: 220 13% 18%;
+    --popover-foreground: 220 14% 71%;
+    --primary: 207 82% 66%;
+    --primary-foreground: 220 13% 18%;
+    --secondary: 220 13% 23%;
+    --secondary-foreground: 220 14% 71%;
+    --muted: 220 13% 23%;
+    --muted-foreground: 220 9% 46%;
+    --accent: 220 13% 23%;
+    --accent-foreground: 220 14% 71%;
+    --destructive: 0 84.2% 60.2%;
+    --destructive-foreground: 0 0% 98%;
+    --border: 220 13% 23%;
+    --input: 220 13% 23%;
+    --ring: 207 82% 66%;
+    --radius: 0.25rem;
+    --sidebar-background: 220 13% 18%;
+    --sidebar-foreground: 220 14% 71%;
+    --sidebar-primary: 207 82% 66%;
+    --sidebar-primary-foreground: 220 13% 18%;
+    --sidebar-accent: 220 13% 23%;
+    --sidebar-accent-foreground: 220 14% 71%;
+    --sidebar-border: 220 13% 23%;
+    --sidebar-ring: 207 82% 66%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+  body {
+    @apply bg-background text-foreground;
+    font-family: 'JetBrains Mono', 'Fira Code', 'Consolas', monospace;
+  }
+}
+
+/* VS Code Colors */
+.vscode-bg { background-color: #1e1e1e; }
+.vscode-sidebar { background-color: #252526; }
+.vscode-activity-bar { background-color: #333333; }
+.vscode-tab-active { background-color: #1e1e1e; }
+.vscode-tab-inactive { background-color: #2d2d2d; }
+.vscode-border { border-color: #3e3e3e; }
+.vscode-text { color: #d4d4d4; }
+.vscode-text-muted { color: #858585; }
+.vscode-blue { color: #569cd6; }
+.vscode-cyan { color: #4ec9b0; }
+.vscode-green { color: #6a9955; }
+.vscode-yellow { color: #dcdcaa; }
+.vscode-orange { color: #ce9178; }
+.vscode-purple { color: #c586c0; }
+.vscode-red { color: #f44747; }
+.vscode-comment { color: #6a9955; }
+
+/* Scrollbar styling */
+::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+
+::-webkit-scrollbar-track {
+  background: #1e1e1e;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #424242;
+  border-radius: 5px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #4f4f4f;
+}
+
+/* Line numbers */
+.line-number {
+  color: #858585;
+  text-align: right;
+  padding-right: 16px;
+  user-select: none;
+  min-width: 50px;
+}
+
+/* Syntax highlighting */
+.syntax-keyword { color: #569cd6; }
+.syntax-string { color: #ce9178; }
+.syntax-function { color: #dcdcaa; }
+.syntax-comment { color: #6a9955; }
+.syntax-variable { color: #9cdcfe; }
+.syntax-class { color: #4ec9b0; }
+.syntax-number { color: #b5cea8; }
+.syntax-operator { color: #d4d4d4; }
+
+/* Animations */
+@keyframes blink {
+  0%, 50% { opacity: 1; }
+  51%, 100% { opacity: 0; }
+}
+
+.cursor-blink {
+  animation: blink 1s infinite;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+.fade-in {
+  animation: fadeIn 0.2s ease-in-out;
+}
+
+/* Folder tree */
+.tree-item {
+  cursor: pointer;
+  user-select: none;
+}
+
+.tree-item:hover {
+  background-color: #2a2d2e;
+}
+
+.tree-item.active {
+  background-color: #37373d;
+}
+
+/* Tab styling */
+.tab-item {
+  border-right: 1px solid #3e3e3e;
+}
+
+.tab-item.active {
+  background-color: #1e1e1e;
+  border-top: 2px solid #007acc;
+}
+
+/* Terminal input */
+.terminal-input {
+  background: transparent;
+  border: none;
+  outline: none;
+  color: inherit;
+  font-family: inherit;
+  font-size: inherit;
+  width: 100%;
+}
+
+/* Selection */
+::selection {
+  background-color: #264f78;
+}
