@@ -1,4 +1,4 @@
-import React from 'react';
+import { memo } from 'react';
 import { profile, projects } from '@/data/resume';
 import { CodeLine } from './CodeLine';
 
@@ -10,7 +10,7 @@ type Line = {
 
 const formatArray = (items: readonly string[]) => `[${items.map((item) => `"${item}"`).join(', ')}]`;
 
-const ProjectsFile: React.FC = () => {
+const ProjectsFile = memo(() => {
   const lines: Line[] = [
     { type: 'comment', content: '// Projects - Ishaan Chauhan' },
     { type: 'comment', content: '// Recent professional and practical work' },
@@ -142,6 +142,8 @@ const ProjectsFile: React.FC = () => {
       </div>
     </div>
   );
-};
+});
+
+ProjectsFile.displayName = 'ProjectsFile';
 
 export default ProjectsFile;

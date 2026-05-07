@@ -1,4 +1,4 @@
-import React, { useEffect, useRef } from 'react';
+import { useCallback, useEffect, useRef } from 'react';
 import { motion } from 'motion/react';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
@@ -33,13 +33,13 @@ const skillGroups = [
   { label: 'Frontend', values: skills.frontendDevelopment },
   { label: 'Backend', values: skills.backendDevelopment },
   { label: 'Tools', values: skills.toolsAndTechnologies }
-] as const;
+] as const satisfies readonly Record<string, never>[];
 
 const stats = [
   { value: '8+', label: 'Project modules' },
   { value: '2 Years', label: 'Industry experience' },
   { value: 'Full Stack', label: 'Frontend + backend' }
-] as const;
+] as const satisfies readonly Record<string, never>[];
 
 const marqueeSkills = [
   'React.js',
@@ -60,7 +60,7 @@ const warmGlow = ['#ff7e56', '#f472b6', '#ffd166'];
 
 gsap.registerPlugin(ScrollTrigger);
 
-const PortfolioWebsite: React.FC<PortfolioWebsiteProps> = ({ onSwitchToEditor }) => {
+const PortfolioWebsite = ({ onSwitchToEditor }: PortfolioWebsiteProps) => {
   const rootRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
@@ -156,7 +156,7 @@ const PortfolioWebsite: React.FC<PortfolioWebsiteProps> = ({ onSwitchToEditor })
             <motion.button
               whileHover={{ y: -2 }}
               whileTap={{ scale: 0.97 }}
-              onClick={onSwitchToEditor}
+              onClick={useCallback(() => onSwitchToEditor(), [onSwitchToEditor])}
               className="inline-flex h-10 items-center gap-2 rounded-md border border-white/15 bg-white/5 px-3 text-sm font-bold text-white transition hover:border-[#28d6a1]/70 hover:bg-[#28d6a1]/10"
             >
               <Code2 size={16} />
@@ -544,4 +544,5 @@ const PortfolioWebsite: React.FC<PortfolioWebsiteProps> = ({ onSwitchToEditor })
   );
 };
 
+export { PortfolioWebsite };
 export default PortfolioWebsite;

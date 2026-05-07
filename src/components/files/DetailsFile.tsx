@@ -1,8 +1,8 @@
-import React from 'react';
+import { memo } from 'react';
 import { profile } from '@/data/resume';
 import { CodeLine } from './CodeLine';
 
-const DetailsFile: React.FC = () => {
+const DetailsFile = memo(() => {
   const contactInfo = {
     email: profile.email,
     phone: profile.phone,
@@ -174,6 +174,8 @@ const DetailsFile: React.FC = () => {
       </div>
     </div>
   );
-};
+});
+
+DetailsFile.displayName = 'DetailsFile';
 
 export default DetailsFile;

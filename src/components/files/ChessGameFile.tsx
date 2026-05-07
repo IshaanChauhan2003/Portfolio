@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from 'react';
+import { useState, useEffect, memo } from 'react';
 import { Chess } from 'chess.js';
 import type { Square } from 'chess.js';
 import { getBestMoveAsync } from '../../hooks/useChessAI';
@@ -15,7 +15,7 @@ const PIECE_UNICODE: Record<string, string> = {
   P: '♙', N: '♘', B: '♗', R: '♖', Q: '♕', K: '♔'
 };
 
-export const ChessGameFile: React.FC = () => {
+export const ChessGameFile = memo(() => {
   const [game, setGame] = useState(new Chess());
   const [fen, setFen] = useState(INITIAL_FEN);
   const [selectedSquare, setSelectedSquare] = useState<Square | null>(null);
@@ -321,4 +321,6 @@ export const ChessGameFile: React.FC = () => {
       </div>
     </div>
   );
-};
+});
+
+ChessGameFile.displayName = 'ChessGameFile';

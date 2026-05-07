@@ -1,4 +1,4 @@
-import React, { useEffect, useRef, useState } from 'react';
+import { useEffect, useRef, useState, memo } from 'react';
 import { RotateCcw, Trophy } from 'lucide-react';
 import * as Sprites from '../../data/dinoSprites';
 
@@ -32,7 +32,7 @@ interface Obstacle {
   spriteBase: string[];
 }
 
-export const DinoGameFile: React.FC = () => {
+export const DinoGameFile = memo(() => {
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const requestRef = useRef<number>(0);
   
@@ -400,4 +400,6 @@ export const DinoGameFile: React.FC = () => {
       </div>
     </div>
   );
-};
+});
+
+DinoGameFile.displayName = 'DinoGameFile';

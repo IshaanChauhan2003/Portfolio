@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import { useState, useCallback, memo } from 'react';
 import { ChevronRight, ChevronDown } from 'lucide-react';
 import type { FileNode } from '@/types';
 import FileIcon from '@/components/FileIcon';
@@ -18,31 +18,31 @@ interface TreeItemProps {
   onToggleFolder: (path: string) => void;
 }
 
-const TreeItem: React.FC<TreeItemProps> = ({ 
+const TreeItem = memo(({ 
   node, 
   level, 
   onFileClick, 
   activeFilePath,
   onToggleFolder 
-}) => {
+}: TreeItemProps) => {
   const [isExpanded, setIsExpanded] = useState(node.isOpen || false);
   const isActive = activeFilePath === node.path;
   const paddingLeft = level * 12 + 8;
 
-  const handleClick = () => {
+  const handleClick = useCallback(() => {
     if (node.type === 'folder') {
-      setIsExpanded(!isExpanded);
+      setIsExpanded(prev => !prev);
       onToggleFolder(node.path);
     } else {
       onFileClick(node);
     }
-  };
+  }, [node, onToggleFolder, onFileClick]);
 
-  const handleChevronClick = (e: React.MouseEvent) => {
+  const handleChevronClick = useCallback((e: React.MouseEvent) => {
     e.stopPropagation();
-    setIsExpanded(!isExpanded);
+    setIsExpanded(prev => !prev);
     onToggleFolder(node.path);
-  };
+  }, [node.path, onToggleFolder]);
 
   return (
     <div>
@@ -94,14 +94,16 @@ const TreeItem: React.FC<TreeItemProps> = ({
       )}
     </div>
   );
-};
+});
 
-const FileExplorer: React.FC<FileExplorerProps> = ({ 
+TreeItem.displayName = 'TreeItem';
+
+const FileExplorer = memo(({
   structure, 
   onFileClick, 
   activeFilePath,
   onToggleFolder
-}) => {
+}: FileExplorerProps) => {
   return (
     <div className="h-full overflow-auto">
       <div className="px-3 py-2 text-xs font-semibold text-gray-400 uppercase tracking-wider">
@@ -121,6 +123,8 @@ const FileExplorer: React.FC<FileExplorerProps> = ({
       </div>
     </div>
   );
-};
+});
 
+FileExplorer.displayName = 'FileExplorer';
+export { FileExplorer };
 export default FileExplorer;

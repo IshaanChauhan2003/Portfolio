@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useRef, type CSSProperties, type PointerEvent, type PropsWithChildren } from 'react';
+import { useCallback, useEffect, useRef, memo, type CSSProperties, type PointerEvent, type PropsWithChildren } from 'react';
 import './BorderGlow.css';
 
 interface BorderGlowProps extends PropsWithChildren {
@@ -97,7 +97,7 @@ const animateValue = ({
   window.setTimeout(() => requestAnimationFrame(tick), delay);
 };
 
-const BorderGlow = ({
+const BorderGlow = memo(({
   children,
   className = '',
   edgeSensitivity = 30,
@@ -221,6 +221,9 @@ const BorderGlow = ({
       <div className="border-glow-inner">{children}</div>
     </div>
   );
-};
+});
 
+BorderGlow.displayName = 'BorderGlow';
+
+export { BorderGlow };
 export default BorderGlow;

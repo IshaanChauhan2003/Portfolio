@@ -1,4 +1,4 @@
-import React, { useEffect, useRef, useState, useCallback } from 'react';
+import { useEffect, useRef, useState, useCallback, memo } from 'react';
 import { RotateCcw, Trophy, Target } from 'lucide-react';
 
 const STORAGE_KEY = 'portfolio_aim_highscore';
@@ -17,7 +17,7 @@ interface Tile {
   spawnTime: number;
 }
 
-export const AimGameFile: React.FC = () => {
+export const AimGameFile = memo(() => {
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const requestRef = useRef<number>(0);
 
@@ -337,4 +337,6 @@ export const AimGameFile: React.FC = () => {
       </div>
     </div>
   );
-};
+});
+
+AimGameFile.displayName = 'AimGameFile';

@@ -1,4 +1,4 @@
-import React, { useState, useRef, useEffect } from 'react';
+import { useState, useRef, useEffect, memo, type ReactNode, type FormEvent } from 'react';
 import { User, Mail, MessageSquare, FileText } from 'lucide-react';
 import { CodeLine } from './CodeLine';
 
@@ -7,10 +7,10 @@ interface FormField {
   label: string;
   type: 'text' | 'email' | 'textarea';
   placeholder: string;
-  icon: React.ReactNode;
+  icon: ReactNode;
 }
 
-const ContactFormFile: React.FC = () => {
+const ContactFormFile = memo(() => {
   const [step, setStep] = useState(0);
   const [formData, setFormData] = useState({
     name: '',
@@ -34,7 +34,7 @@ const ContactFormFile: React.FC = () => {
     inputRef.current?.focus();
   }, [step]);
 
-  const handleSubmit = (e: React.FormEvent) => {
+  const handleSubmit = (e: FormEvent<HTMLFormElement>) => {
     e.preventDefault();
     if (!input.trim()) return;
 
@@ -258,6 +258,8 @@ const ContactFormFile: React.FC = () => {
       </div>
     </div>
   );
-};
+});
+
+ContactFormFile.displayName = 'ContactFormFile';
 
 export default ContactFormFile;

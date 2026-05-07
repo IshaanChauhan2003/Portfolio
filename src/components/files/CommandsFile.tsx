@@ -1,11 +1,11 @@
-import React from 'react';
+import { memo } from 'react';
 import { CodeLine } from './CodeLine';
 
 interface CommandsFileProps {
   onCommandClick?: (command: string) => void;
 }
 
-const CommandsFile: React.FC<CommandsFileProps> = ({ onCommandClick }) => {
+const CommandsFile = memo(({ onCommandClick }: CommandsFileProps) => {
   const lines = [
     { type: 'comment', content: '// Available Commands - Portfolio Navigation' },
     { type: 'comment', content: '// Click on any command or type it in the terminal' },
@@ -93,6 +93,8 @@ const CommandsFile: React.FC<CommandsFileProps> = ({ onCommandClick }) => {
       </div>
     </div>
   );
-};
+});
+
+CommandsFile.displayName = 'CommandsFile';
 
 export default CommandsFile;

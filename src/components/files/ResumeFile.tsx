@@ -1,4 +1,4 @@
-import React from 'react';
+import { memo } from 'react';
 import { Download } from 'lucide-react';
 import resumePdfUrl from '@/assets/Ishaan Resume.pdf';
 import { education, experience, profile, projects, skills } from '@/data/resume';
@@ -16,7 +16,7 @@ type Line = {
 
 const formatArray = (items: readonly string[]) => `[${items.map((item) => `"${item}"`).join(', ')}]`;
 
-const ResumeFile: React.FC<ResumeFileProps> = ({ onDownload }) => {
+const ResumeFile = memo(({ onDownload }: ResumeFileProps) => {
   const handleDownload = () => {
     const link = document.createElement('a');
 
@@ -214,6 +214,8 @@ const ResumeFile: React.FC<ResumeFileProps> = ({ onDownload }) => {
       </div>
     </div>
   );
-};
+});
+
+ResumeFile.displayName = 'ResumeFile';
 
 export default ResumeFile;

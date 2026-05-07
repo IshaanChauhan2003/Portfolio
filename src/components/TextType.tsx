@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useState, type CSSProperties } from 'react';
+import { useEffect, useMemo, useState, memo, type CSSProperties } from 'react';
 import './TextType.css';
 
 interface TextTypeProps {
@@ -23,7 +23,7 @@ const getNextDelay = (baseSpeed: number, variableEnabled: boolean, min: number, 
   return Math.floor(Math.random() * (max - min + 1)) + min;
 };
 
-const TextType = ({
+const TextType = memo(({
   text,
   texts,
   typingSpeed = 75,
@@ -113,6 +113,8 @@ const TextType = ({
       {showCursor && <span className="text-type-cursor">{cursorCharacter}</span>}
     </span>
   );
-};
+});
 
+TextType.displayName = 'TextType';
+export { TextType };
 export default TextType;

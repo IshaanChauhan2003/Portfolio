@@ -1,4 +1,4 @@
-import React, { useState, useRef, useEffect } from 'react';
+import { useState, useRef, useEffect, memo, type FormEvent } from 'react';
 import { profile } from '@/data/resume';
 import { CodeLine } from './CodeLine';
 
@@ -6,7 +6,7 @@ interface IndexFileProps {
   onCommand: (command: string) => void;
 }
 
-const IndexFile: React.FC<IndexFileProps> = ({ onCommand }) => {
+const IndexFile = memo(({ onCommand }: IndexFileProps) => {
   const [input, setInput] = useState('');
   const [history, setHistory] = useState<string[]>([]);
   const [showHint, setShowHint] = useState(true);
@@ -16,7 +16,7 @@ const IndexFile: React.FC<IndexFileProps> = ({ onCommand }) => {
     inputRef.current?.focus();
   }, []);
 
-  const handleSubmit = (e: React.FormEvent) => {
+  const handleSubmit = (e: FormEvent<HTMLFormElement>) => {
     e.preventDefault();
     if (input.trim()) {
       setHistory([...history, input]);
@@ -117,6 +117,8 @@ const IndexFile: React.FC<IndexFileProps> = ({ onCommand }) => {
       </div>
     </div>
   );
-};
+});
+
+IndexFile.displayName = 'IndexFile';
 
 export default IndexFile;

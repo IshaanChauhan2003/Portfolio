@@ -1,4 +1,4 @@
-import React from 'react';
+import { memo } from 'react';
 import { 
   Folder, 
   FolderOpen, 
@@ -19,12 +19,12 @@ interface FileIconProps {
   className?: string;
 }
 
-const FileIcon: React.FC<FileIconProps> = ({ 
+const FileIcon = memo(({ 
   icon = 'file', 
   isOpen = false, 
   size = 16,
   className = ''
-}) => {
+}: FileIconProps) => {
   const iconProps = { size, className };
 
   switch (icon) {
@@ -55,6 +55,8 @@ const FileIcon: React.FC<FileIconProps> = ({
     default:
       return <File {...iconProps} className={`${className} text-gray-400`} />;
   }
-};
+});
 
+FileIcon.displayName = 'FileIcon';
+export { FileIcon };
 export default FileIcon;

@@ -1,4 +1,4 @@
-import React from 'react';
+import { useCallback, memo } from 'react';
 import { X } from 'lucide-react';
 import type { OpenFile } from '@/types';
 import FileIcon from '@/components/FileIcon';
@@ -9,7 +9,7 @@ interface TabBarProps {
   onTabClose: (path: string) => void;
 }
 
-const TabBar: React.FC<TabBarProps> = ({ openFiles, onTabClick, onTabClose }) => {
+const TabBar = memo(({ openFiles, onTabClick, onTabClose }: TabBarProps) => {
   if (openFiles.length === 0) return null;
 
   return (
@@ -20,7 +20,7 @@ const TabBar: React.FC<TabBarProps> = ({ openFiles, onTabClick, onTabClose }) =>
           className={`tab-item flex items-center gap-2 px-3 py-2 min-w-[120px] max-w-[200px] cursor-pointer group transition-colors ${
             file.isActive ? 'active' : 'hover:bg-[#2a2d2e]'
           }`}
-          onClick={() => onTabClick(file.path)}
+          onClick={useCallback(() => onTabClick(file.path), [file.path, onTabClick])}
         >
           <FileIcon 
             icon={file.language === 'tsx' ? 'react' : 'code'}
@@ -33,10 +33,10 @@ const TabBar: React.FC<TabBarProps> = ({ openFiles, onTabClick, onTabClose }) =>
             className={`opacity-0 group-hover:opacity-100 p-0.5 rounded hover:bg-[#3e3e3e] transition-all ${
               file.isActive ? 'opacity-100' : ''
             }`}
-            onClick={(e) => {
+            onClick={useCallback((e: React.MouseEvent) => {
               e.stopPropagation();
               onTabClose(file.path);
-            }}
+            }, [file.path, onTabClose])}
           >
             <X size={12} className="text-gray-400 hover:text-white" />
           </button>
@@ -44,6 +44,8 @@ const TabBar: React.FC<TabBarProps> = ({ openFiles, onTabClick, onTabClose }) =>
       ))}
     </div>
   );
-};
+});
 
+TabBar.displayName = 'TabBar';
+export { TabBar };
 export default TabBar;

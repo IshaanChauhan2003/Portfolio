@@ -1,4 +1,4 @@
-import React, { useEffect, useRef, useState, useCallback } from 'react';
+import { useEffect, useRef, useState, useCallback, memo } from 'react';
 import { RotateCcw, Trophy, MousePointer2, Keyboard } from 'lucide-react';
 
 const STORAGE_KEY = 'portfolio_bounce_highscore';
@@ -14,7 +14,7 @@ const SPEED_INCREMENT = 0.2;
 
 type ControlMode = 'mouse' | 'keyboard';
 
-export const BounceGameFile: React.FC = () => {
+export const BounceGameFile = memo(() => {
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const requestRef = useRef<number>(0);
 
@@ -303,4 +303,6 @@ export const BounceGameFile: React.FC = () => {
       </div>
     </div>
   );
-};
+});
+
+BounceGameFile.displayName = 'BounceGameFile';

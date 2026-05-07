@@ -1,4 +1,4 @@
-import React from 'react';
+import { memo } from 'react';
 import { Files, Search, Settings, User, GitBranch, Puzzle } from 'lucide-react';
 import FileExplorer from './FileExplorer';
 import type { FileNode } from '@/types';
@@ -10,12 +10,12 @@ interface SidebarProps {
   onToggleFolder: (path: string) => void;
 }
 
-const Sidebar: React.FC<SidebarProps> = ({ 
+const Sidebar = memo(({ 
   fileStructure, 
   onFileClick, 
   activeFilePath,
   onToggleFolder
-}) => {
+}: SidebarProps) => {
   return (
     <div className="flex h-full">
       {/* Activity Bar - Leftmost narrow strip */}
@@ -54,6 +54,8 @@ const Sidebar: React.FC<SidebarProps> = ({
       </div>
     </div>
   );
-};
+});
 
+Sidebar.displayName = 'Sidebar';
+export { Sidebar };
 export default Sidebar;

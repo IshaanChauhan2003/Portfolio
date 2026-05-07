@@ -1,4 +1,4 @@
-import type { CSSProperties } from 'react';
+import { memo, type CSSProperties } from 'react';
 import './ShinyText.css';
 
 interface ShinyTextProps {
@@ -17,7 +17,7 @@ interface ShinyTextProps {
 
 type ShinyTextStyle = CSSProperties & Record<`--${string}`, string>;
 
-const ShinyText = ({
+const ShinyText = memo(({
   text,
   speed = 2,
   delay = 0,
@@ -53,6 +53,8 @@ const ShinyText = ({
       {text}
     </span>
   );
-};
+});
 
+ShinyText.displayName = 'ShinyText';
+export { ShinyText };
 export default ShinyText;

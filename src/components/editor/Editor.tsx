@@ -1,4 +1,4 @@
-import React from 'react';
+import { useCallback, useMemo, memo } from 'react';
 import type { OpenFile } from '@/types';
 import TabBar from './TabBar';
 
@@ -8,8 +8,8 @@ interface EditorProps {
   onTabClose: (path: string) => void;
 }
 
-const Editor: React.FC<EditorProps> = ({ openFiles, onTabClick, onTabClose }) => {
-  const activeFile = openFiles.find(f => f.isActive);
+const Editor = memo(({ openFiles, onTabClick, onTabClose }: EditorProps) => {
+  const activeFile = useMemo(() => openFiles.find(f => f.isActive), [openFiles]);
 
   return (
     <div className="flex flex-col h-full bg-[#1e1e1e]">
@@ -81,6 +81,9 @@ const Editor: React.FC<EditorProps> = ({ openFiles, onTabClick, onTabClose }) =>
       </div>
     </div>
   );
-};
+});
 
+Editor.displayName = 'Editor';
+
+export { Editor };
 export default Editor;

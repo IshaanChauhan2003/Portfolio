@@ -1,4 +1,4 @@
-import React, { useState, useCallback } from 'react';
+import { useState, useCallback, useEffect, type ReactNode } from 'react';
 import { Monitor } from 'lucide-react';
 import type { FileNode, OpenFile } from '@/types';
 import { fileStructure, getFileByPath } from '@/data/fileStructure';
@@ -29,7 +29,7 @@ function App() {
   const [viewMode, setViewMode] = useState<ViewMode>('editor');
 
   // Get file content based on path
-  const getFileContent = (path: string): React.ReactNode => {
+  const getFileContent = (path: string): ReactNode => {
     switch (path) {
       case '/portfolio/home/Index.tsx':
         return <IndexFile onCommand={handleCommand} />;
@@ -215,7 +215,7 @@ function App() {
   }, [folderStructure, handleFileClick]);
 
   // Open Index.tsx by default on mount
-  React.useEffect(() => {
+  useEffect(() => {
     const indexFile = getFileByPath('/portfolio/home/Index.tsx', folderStructure);
     if (indexFile && openFiles.length === 0) {
       handleFileClick(indexFile);
